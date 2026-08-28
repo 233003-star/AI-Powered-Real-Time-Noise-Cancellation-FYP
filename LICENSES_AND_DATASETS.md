@@ -9,7 +9,7 @@ The notebook downloads public datasets from their published sources where techni
 | MUSAN | Speech, music, and noise recordings | Noise augmentation | Source recording IDs remain in one split |
 | DEMAND | Environmental recordings from real environments | Noise augmentation and robustness | Source recording IDs remain in one split |
 | OpenSLR SLR28 | Room impulse responses and noise material | RIR augmentation only after WAV inspection | RIR and non-RIR files are separated by metadata/inspection |
-| Libri3Mix-equivalent | Three held-out LibriSpeech speakers mixed by the notebook | Evaluation-only external robustness test | No training or fine-tuning on mixtures |
+| LibriMix/Libri3Mix | Official-recipe mixtures with three simultaneous sources | Evaluation-only external robustness test | No training or fine-tuning on mixtures |
 
 A dataset license is not automatically a manual-download requirement. The notebook marks `REQUIRES_MANUAL_DOWNLOAD` only when credentials, acceptance, or an unavailable source actually prevents automated acquisition. Failed required downloads are recorded with their error and impact.
 

@@ -16,9 +16,9 @@ The primary multi-speaker robustness experiment uses three simultaneous speakers
 - LibriSpeech `train-clean-100`: clean speech and speaker-independent splits
 - ESC-50, MUSAN, DEMAND: environmental-noise augmentation and robustness analysis
 - OpenSLR SLR28: inspected room impulse responses for reverberation augmentation
-- A generated Libri3Mix-equivalent three-speaker evaluation set: three held-out LibriSpeech speakers mixed without retraining the CNN
+- Official-recipe LibriMix/Libri3Mix with `n_src=3`, generated after training and used only for external robustness evaluation
 
-The notebook records acquisition status and does not claim a dataset was used when download or verification fails.
+The notebook records acquisition status and does not claim a dataset was used when download or verification fails. A manually mixed held-out LibriSpeech waveform may be shown as an optional sanity check, but it is not the LibriMix evaluation.
 
 ## Run in Colab
 
