@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AI-powered acoustic-condition classification and multi-speaker robustness evaluation for a final-year project."
+    />
+    <title>AI-Powered Noise Cancellation FYP</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --background: #07110f;
+        --surface: rgba(17, 35, 31, 0.76);
+        --surface-border: rgba(142, 240, 205, 0.15);
+        --text: #edf8f4;
+        --muted: #9bb5ac;
+        --accent: #5ee6b0;
+        --accent-dark: #09241b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        background:
+          radial-gradient(circle at 15% 20%, rgba(42, 177, 131, 0.16), transparent 30rem),
+          radial-gradient(circle at 85% 80%, rgba(36, 117, 209, 0.13), transparent 28rem),
+          var(--background);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 42px 42px;
+        content: "";
+        mask-image: linear-gradient(to bottom, black, transparent 85%);
+      }
+
+      main {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 34px 0 64px;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: clamp(80px, 13vw, 150px);
+      }
+
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        color: var(--text);
+        font-size: 0.87rem;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 1px solid var(--surface-border);
+        border-radius: 50%;
+        background: var(--surface);
+        color: var(--accent);
+        font-size: 1.25rem;
+      }
+
+      .github-link {
+        color: var(--muted);
+        font-size: 0.92rem;
+        text-decoration: none;
+      }
+
+      .github-link:hover {
+        color: var(--accent);
+      }
+
+      .hero {
+        max-width: 880px;
+      }
+
+      .eyebrow {
+        margin: 0 0 20px;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 950px;
+        margin: 0;
+        font-size: clamp(2.8rem, 8vw, 6.4rem);
+        font-weight: 770;
+        letter-spacing: -0.065em;
+        line-height: 0.94;
+      }
+
+      h1 span {
+        color: var(--accent);
+      }
+
+      .lede {
+        max-width: 700px;
+        margin: 30px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.18rem);
+        line-height: 1.75;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 20px;
+        border: 1px solid var(--surface-border);
+        border-radius: 999px;
+        color: var(--text);
+        font-size: 0.92rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        border-color: rgba(94, 230, 176, 0.45);
+      }
+
+      .button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--accent-dark);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: clamp(80px, 13vw, 150px);
+      }
+
+      .card {
+        min-height: 190px;
+        padding: 25px;
+        border: 1px solid var(--surface-border);
+        border-radius: 22px;
+        background: var(--surface);
+        backdrop-filter: blur(14px);
+      }
+
+      .card-index {
+        color: var(--accent);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.75rem;
+      }
+
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 1.08rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.65;
+      }
+
+      footer {
+        margin-top: 72px;
+        color: #668078;
+        font-size: 0.8rem;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 760px) {
+        main {
+          width: min(100% - 28px, 1120px);
+          padding-top: 22px;
+        }
+
+        nav {
+          margin-bottom: 76px;
+        }
+
+        .github-link {
+          display: none;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+          margin-top: 84px;
+        }
+
+        .card {
+          min-height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="FYP home">
+          <span class="brand-mark" aria-hidden="true">∿</span>
+          Acoustic AI
+        </a>
+        <a
+          class="github-link"
+          href="https://github.com/233003-star/AI-Powered-Real-Time-Noise-Cancellation-FYP"
+        >View source on GitHub ↗</a>
+      </nav>
+
+      <section class="hero">
+        <p class="eyebrow">Final Year Project · Research Phase</p>
+        <h1>Teaching machines to <span>understand noise.</span></h1>
+        <p class="lede">
+          A reproducible Google Colab workflow for acoustic dataset preparation,
+          three-class CNN classification, and robustness evaluation with three
+          simultaneous speakers.
+        </p>
+        <div class="actions">
+          <a
+            class="button primary"
+            href="https://colab.research.google.com/github/233003-star/AI-Powered-Real-Time-Noise-Cancellation-FYP/blob/main/AI_Powered_Real_Time_Noise_Cancellation_FYP.ipynb"
+          >Open notebook in Colab ↗</a>
+          <a
+            class="button"
+            href="https://github.com/233003-star/AI-Powered-Real-Time-Noise-Cancellation-FYP#readme"
+          >Read project overview</a>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Project areas">
+        <article class="card">
+          <span class="card-index">01 / DATA</span>
+          <h2>Leakage-safe preparation</h2>
+          <p>Speaker-independent speech splits and source-recording-based noise splits across verified datasets.</p>
+        </article>
+        <article class="card">
+          <span class="card-index">02 / MODEL</span>
+          <h2>Acoustic classification</h2>
+          <p>A CNN distinguishes clean speech, environmental noise, and noisy speech from mel spectrograms.</p>
+        </article>
+        <article class="card">
+          <span class="card-index">03 / EVALUATION</span>
+          <h2>Robustness analysis</h2>
+          <p>Evaluation covers SNR conditions, unseen speakers, noise sources, reverberation, and Libri3Mix mixtures.</p>
+        </article>
+      </section>
+
+      <footer>
+        Current scope: research and classification only. Real-time streaming, source separation,
+        localization, beamforming, and adaptive cancellation remain future phases.
+      </footer>
+    </main>
+  </body>
+</html>

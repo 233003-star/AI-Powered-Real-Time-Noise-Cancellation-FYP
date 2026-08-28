@@ -29,6 +29,10 @@ The notebook records acquisition status and does not claim a dataset was used wh
 
 Raw data and temporary processing use `/content/FYP_WORK`; manifests, checkpoints, results, plots, and MATLAB preprocessing configuration use `/content/drive/MyDrive/FYP/`.
 
+## Vercel project page
+
+The repository includes a static project page in `public/`. In Vercel, use the repository root as the Root Directory and leave the Framework Preset as **Other**. The included `vercel.json` serves `public/` as the deployment output; no build command is required.
+
 ## Repository layout
 
 - `AI_Powered_Real_Time_Noise_Cancellation_FYP.ipynb`: educational Colab workflow
