@@ -1,0 +1,12 @@
+numpy
+pandas
+matplotlib
+seaborn
+librosa
+soundfile
+scikit-learn
+scipy
+tensorflow
+requests
+tqdm
+nbformat

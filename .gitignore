@@ -1,0 +1,32 @@
+# Colab/runtime data
+datasets/
+extracted/
+cache/
+features/
+temporary/
+FYP_WORK/
+*.wav
+*.flac
+*.mp3
+
+# Generated artifacts
+*.h5
+*.keras
+*.ckpt
+*.npy
+*.npz
+*.pkl
+results/
+plots/
+models/
+checkpoints/
+
+# Secrets and local configuration
+.env
+*.key
+*.pem
+credentials.json
+
+# Python and notebook noise
+__pycache__/
+.ipynb_checkpoints/
