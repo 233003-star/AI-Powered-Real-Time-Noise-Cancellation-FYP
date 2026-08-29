@@ -10,3 +10,5 @@ tensorflow
 requests
 tqdm
 nbformat
+pyloudnorm
+pysndfx

@@ -15,8 +15,8 @@ The primary multi-speaker robustness experiment uses three simultaneous speakers
 
 - LibriSpeech `train-clean-100`: clean speech and speaker-independent splits
 - ESC-50, MUSAN, DEMAND: environmental-noise augmentation and robustness analysis
-- OpenSLR SLR28: inspected room impulse responses for reverberation augmentation
-- Official-recipe LibriMix/Libri3Mix with `n_src=3`, generated after training and used only for external robustness evaluation
+- OpenSLR SLR28: RIRs selected only through the archive's published `rir_list` files
+- Official-recipe LibriMix/Libri3Mix test subset with `n_src=3`, 16 kHz, `max`, and `mix_clean`, generated after training and used only for external robustness evaluation
 
 The notebook records acquisition status and does not claim a dataset was used when download or verification fails. A manually mixed held-out LibriSpeech waveform may be shown as an optional sanity check, but it is not the LibriMix evaluation.
 
@@ -28,6 +28,10 @@ The notebook records acquisition status and does not claim a dataset was used wh
 4. Keep `QUICK_TEST_MODE = False` for the full experiment. Use `True` only for debugging and label those results as non-final.
 
 Raw data and temporary processing use `/content/FYP_WORK`; manifests, checkpoints, results, plots, and MATLAB preprocessing configuration use `/content/drive/MyDrive/FYP/`.
+
+The full run is intentionally large. Allow roughly 65-80 GB of Colab disk space and substantial download time. Features are stored as local disk-backed NumPy arrays and read in batches; they are not all loaded into RAM. Checkpoints, manifests, configuration, results, and summaries are written to Google Drive. The official Libri3Mix subset still requires the LibriSpeech `test-clean` archive and the large WHAM noise archive because the official generator reads the noise path even when producing `mix_clean` only.
+
+DEMAND is acquired automatically from official Zenodo record `1227121` as the 16 required `{ENVIRONMENT}_16k.zip` archives. Each archive is MD5-verified and each environment must contain extracted audio before DEMAND is marked available.
 
 ## Vercel project page
 
