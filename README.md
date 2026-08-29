@@ -27,9 +27,9 @@ The notebook records acquisition status and does not claim a dataset was used wh
 3. Mount Google Drive when prompted.
 4. Keep `QUICK_TEST_MODE = False` for the full experiment. Use `True` only for debugging and label those results as non-final.
 
-Raw data and temporary processing use `/content/FYP_WORK`; manifests, checkpoints, results, plots, and MATLAB preprocessing configuration use `/content/drive/MyDrive/FYP/`.
+Verified archives, extracted datasets, disk-backed features, and generated Libri3Mix evaluation files use `/content/drive/MyDrive/FYP/resumable_work/` by default so they survive a Colab runtime reset. Temporary repository files use `/content/FYP_WORK/temporary`; manifests, checkpoints, results, plots, and MATLAB preprocessing configuration use `/content/drive/MyDrive/FYP/`.
 
-The full run is intentionally large. Allow roughly 65-80 GB of Colab disk space and substantial download time. Features are stored as local disk-backed NumPy arrays and read in batches; they are not all loaded into RAM. Checkpoints, manifests, configuration, results, and summaries are written to Google Drive. The official Libri3Mix subset still requires the LibriSpeech `test-clean` archive and the large WHAM noise archive because the official generator reads the noise path even when producing `mix_clean` only.
+The full run is intentionally large. Allow roughly 65-80 GB of Google Drive space, preferably at least 90 GB free, and substantial download time. Features are stored as persistent disk-backed NumPy arrays and read in batches; they are not all loaded into RAM. The official Libri3Mix subset still requires the LibriSpeech `test-clean` archive and the large WHAM noise archive when any requested mixture is missing because the official generator reads the noise path even when producing `mix_clean` only.
 
 DEMAND is acquired automatically from official Zenodo record `1227121` as the 16 required `{ENVIRONMENT}_16k.zip` archives. Each archive is MD5-verified and each environment must contain extracted audio before DEMAND is marked available.
 
